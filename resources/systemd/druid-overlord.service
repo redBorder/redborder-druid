@@ -7,6 +7,9 @@ Group=druid
 EnvironmentFile=/etc/sysconfig/druid_overlord
 ExecStart=/usr/lib/redborder/bin/rb_druid_start.sh -c overlord
 SuccessExitStatus=143
+# A druid process that died (crash, OOM with -XX:+ExitOnOutOfMemoryError) is started again
+Restart=on-failure
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
